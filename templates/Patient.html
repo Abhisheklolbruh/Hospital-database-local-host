@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Benessere Hospitals</title>
+</head>
+
+<body>
+<div class="navbar">
+    <h2 class="logo">🏥 Benessere Hospitals</h2>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/patients">Patients</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/appointments">Appointments</a>
+        <a href="/billing">Billing</a>
+    </div>
+</div>
+<div class="container">
+<h1> Benessere Hospitals</h1>
+<h2>Add Patient</h2>
+
+<form action="/add" method="POST">
+    Name: <input type="text" name="name" required><br>
+    Age: <input type="number" name="age" required><br>
+    <label>Gender</label>
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+    Contact: <input type="text" name="contact" required><br>
+    <button type="submit">Add Patient</button>
+</form>
+
+<h2>Patient List</h2>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Gender</th>
+    <th>Contact</th>
+    <th>Action</th>
+</tr>
+
+{% for p in patients %}
+<tr>
+    <td>{{ p[0] }}</td>
+    <td>{{ p[1] }}</td>
+    <td>{{ p[2] }}</td>
+    <td>{{ p[3] }}</td>
+    <td>{{ p[4] }}</td>
+    <td><a href="/delete/{{ p[0] }}">Delete</a></td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

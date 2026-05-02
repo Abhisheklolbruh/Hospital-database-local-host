@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Appointments</title>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2 class="logo">🏥 Benessere Hospitals</h2>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/patients">Patients</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/appointments">Appointments</a>
+        <a href="/billing">Billing</a>
+    </div>
+</div>
+
+<div class="container">
+
+<h1>Appointments</h1>
+
+<h2>Book Appointment</h2>
+
+<form action="/add_appointment" method="POST">
+
+    <label>Patient</label>
+    <select name="patient_id" required>
+        {% for p in patients %}
+        <option value="{{ p[0] }}">{{ p[1] }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Doctor</label>
+    <select name="doctor_id" required>
+        {% for d in doctors %}
+        <option value="{{ d[0] }}">{{ d[1] }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Date</label>
+    <input type="date" name="date" required>
+
+    <label>Time</label>
+    <input type="time" name="time" required>
+
+    <button type="submit">Book Appointment</button>
+</form>
+
+<h2>Appointment List</h2>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Patient</th>
+    <th>Doctor</th>
+    <th>Date</th>
+    <th>Time</th>
+    <th>Action</th>
+</tr>
+
+{% for a in appointments %}
+<tr>
+    <td>{{ a[0] }}</td>
+    <td>{{ a[1] }}</td>
+    <td>{{ a[2] }}</td>
+    <td>{{ a[3] }}</td>
+    <td>{{ a[4] }}</td>
+    <td>
+        <a href="/delete_appointment/{{ a[0] }}"
+           onclick="return confirm('Delete this appointment?')">
+           Delete
+        </a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

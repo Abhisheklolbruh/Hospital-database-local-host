@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Benessere Hospitals</title>
+</head>
+
+<body>
+<div class="navbar">
+    <h2 class="logo">🏥 Benessere Hospitals</h2>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/patients">Patients</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/appointments">Appointments</a>
+        <a href="/billing">Billing</a>
+    </div>
+</div>
+<div class="container">
+<h1> Benessere Hospitals</h1>
+<h2>Add Doctor</h2>
+
+<form action="/add_doctor" method="POST">
+    <label>Name</label>
+    <input type="text" name="name" required><br>
+
+    <label>Specialization</label>
+    <input type="text" name="specialization" required><br>
+
+    <label>Contact</label>
+    <input type="text" name="contact" required><br>
+
+    <button type="submit">Add Doctor</button>
+</form>
+
+<h2>Doctor List</h2>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Specialization</th>
+    <th>Contact</th>
+    <th>Action</th>
+</tr>
+
+{% for d in doctors %}
+<tr>
+    <td>{{ d[0] }}</td>
+    <td>{{ d[1] }}</td>
+    <td>{{ d[2] }}</td>
+    <td>{{ d[3] }}</td>
+    <td><a href="/delete_doctor/{{ d[0] }}">Delete</a></td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

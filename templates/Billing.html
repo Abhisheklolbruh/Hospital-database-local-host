@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Billing</title>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2 class="logo">🏥 Benessere Hospitals</h2>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/patients">Patients</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/appointments">Appointments</a>
+        <a href="/billing">Billing</a>
+    </div>
+</div>
+
+<div class="container">
+
+<h1>Billing</h1>
+
+<h2>Add Bill</h2>
+
+<form action="/add_bill" method="POST">
+
+    <label>Patient</label>
+    <select name="patient_id" required>
+        {% for p in patients %}
+        <option value="{{ p[0] }}">{{ p[1] }}</option>
+        {% endfor %}
+    </select>
+
+    <label>Amount</label>
+    <input type="number" name="amount" required>
+
+    <label>Date</label>
+    <input type="date" name="date" required>
+
+    <button type="submit">Add Bill</button>
+</form>
+
+<h2>Bill Records</h2>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Patient</th>
+    <th>Amount</th>
+    <th>Date</th>
+    <th>Action</th>
+</tr>
+
+{% for b in bills %}
+<tr>
+    <td>{{ b[0] }}</td>
+    <td>{{ b[1] }}</td>
+    <td>{{ b[2] }}</td>
+    <td>{{ b[3] }}</td>
+    <td>
+        <a href="/delete_bill/{{ b[0] }}"
+           onclick="return confirm('Delete this bill?')">
+           Delete
+        </a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
