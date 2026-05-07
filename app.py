@@ -21,7 +21,7 @@ def patient():
     return render_template('Patient.html', patients=patients)
 
 @app.route('/add_patient', methods=['POST'])
-def add():
+def add_patient():
     name = request.form['name']
     age = request.form['age']
     gender = request.form['gender']
